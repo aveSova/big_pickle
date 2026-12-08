@@ -1,85 +1,81 @@
 <script setup>
-import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
+import AppSidebar from './components/AppSidebar.vue'
+import MobileTabBar from './components/MobileTabBar.vue'
+import HomeView from './views/HomeView.vue'
+
+// Корневой каркас Haven (ТЗ §2).
+// Desktop (>=1440px): сайдбар 260px + контент справа.
+// Tablet/Mobile (<1440px): сайдбар скрыт, снизу фиксированный таб-бар.
+// Карточки устройств не реализуются на этом этапе.
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
+  <div class="app-shell">
+    <!-- Сайдбар показывается только на desktop (>=1440px) по ТЗ §2. -->
+    <AppSidebar class="app-sidebar" />
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
+    <main class="app-main">
+      <!-- Контентная колонка: отступ слева от сайдбара 32px на desktop (ТЗ §2). -->
+      <div class="content">
+        <HomeView />
+      </div>
+    </main>
 
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
-      </nav>
-    </div>
-  </header>
-
-  <RouterView />
+    <!-- Мобильный/планшетный таб-бар (фиксированный, 64px) по ТЗ §2. -->
+    <MobileTabBar class="app-tabbar" />
+  </div>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
-  max-height: 100vh;
+.app-shell {
+  min-height: 100vh;
+  background: var(--color-bg);
+  display: flex;
+  align-items: stretch;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+.app-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  /* ТЗ §2: отступ слева от сайдбара 32px, общий вертикальный ритм 32px. */
+  padding: 32px 32px 32px 32px;
 }
 
-nav {
+.content {
   width: 100%;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 2rem;
+  max-width: 1120px; /* 4 колонки * 256px + 3 зазора * 24px + небольшой запас (ТЗ §2) */
+  margin: 0 auto;
 }
 
-nav a.router-link-exact-active {
-  color: var(--color-text);
+/* Desktop (>=1440px): сайдбар виден, таб-бар скрыт. */
+.app-tabbar {
+  display: none;
 }
 
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
-}
-
-nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
-}
-
-nav a:first-of-type {
-  border: 0;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
+/* Tablet (<1440px) и Mobile (<768px): сайдбар скрыт, таб-бар фиксированный внизу. */
+@media (max-width: 1439px) {
+  .app-sidebar {
+    display: none;
   }
 
-  .logo {
-    margin: 0 2rem 0 0;
+  .app-tabbar {
+    display: grid;
   }
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
+  .app-main {
+    /* ТЗ §2: отступы 16px по бокам на mobile; снизу место под таб-бар 64px + отступ. */
+    padding: 24px 24px 88px 24px;
   }
 
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
+  .content {
+    max-width: none;
+  }
+}
 
-    padding: 1rem 0;
-    margin-top: 1rem;
+@media (max-width: 767px) {
+  .app-main {
+    /* ТЗ §2 mobile: 16px отступы по бокам. */
+    padding: 16px 16px 88px 16px;
   }
 }
 </style>
