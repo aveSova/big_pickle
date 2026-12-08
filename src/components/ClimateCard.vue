@@ -50,6 +50,7 @@ function selectMode(mode) {
         class="mode-segment-btn"
         :class="{ 'is-active': mode === activeMode }"
         :aria-pressed="mode === activeMode"
+        :aria-disabled="mode === activeMode"
         @click="selectMode(mode)"
       >
         {{ mode }}
@@ -155,12 +156,28 @@ function selectMode(mode) {
   transition: color 150ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out;
 }
 
+.mode-segment-btn:hover:not(.is-active) {
+  color: var(--color-text);
+}
+
+.mode-segment-btn:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
 .mode-segment-btn.is-active {
   /* ТЗ §3.1: активная позиция Cool — синий текст 13px/600 */
   color: var(--color-blue);
   font-weight: 600;
   background: var(--color-surface);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  cursor: default;
+}
+
+/* Активная позиция не реагирует на повторное нажатие/hover. */
+.mode-segment-btn.is-active:hover,
+.mode-segment-btn.is-active:active {
+  color: var(--color-blue);
 }
 
 .card-footer-row {

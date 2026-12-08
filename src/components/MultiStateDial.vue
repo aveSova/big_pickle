@@ -123,14 +123,14 @@ function onKeydown(event) {
           :key="n"
           class="tick"
           :class="{ 'tick--active': n <= activeTicks }"
-          :style="{ transform: `rotate(${startAngle + ((n - 1) * sweep) / (totalTicks - 1)}deg) translateY(-58px)` }"
+          :style="{ transform: `rotate(${startAngle + ((n - 1) * sweep) / (totalTicks - 1)}deg) translateY(var(--tick-radius))` }"
         ></span>
       </div>
       <div class="dial-inner">
         <span class="dial-value">{{ modelValue }}</span>
         <span class="dial-caption">FAN SPEED</span>
       </div>
-      <span class="marker-orbit" :style="{ transform: `rotate(${angle}deg)` }" aria-hidden="true">
+      <span class="marker-orbit" :class="{ 'is-snap': !dragging }" :style="{ transform: `rotate(${angle}deg)` }" aria-hidden="true">
         <span class="dial-marker"></span>
       </span>
     </div>
@@ -149,6 +149,8 @@ function onKeydown(event) {
 <style scoped>
 .dial-block { display: flex; flex-direction: column; align-items: center; }
 .dial {
+  --tick-radius: -58px;
+  --marker-top: 12px;
   width: 140px;
   height: 140px;
   border-radius: 50%;
@@ -183,13 +185,15 @@ function onKeydown(event) {
 .dial-value { display: block; font-size: 32px; font-weight: 500; line-height: 1; color: var(--color-text); margin-bottom: 8px; }
 .dial-caption { display: block; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); }
 .marker-orbit { position: absolute; inset: 0; pointer-events: none; }
+/* ТЗ §5: дайлы — spring (лёгкий отскок). */
+.marker-orbit.is-snap { transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 .dial-marker {
-  position: absolute; left: 50%; top: 12px; width: 6px; height: 6px; margin-left: -3px;
+  position: absolute; left: 50%; top: var(--marker-top); width: 6px; height: 6px; margin-left: -3px;
   border-radius: 50%; background: var(--color-blue); box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
 }
 .dial-labels { display: flex; justify-content: space-between; gap: 8px; width: 100%; max-width: 180px; margin-top: 14px; padding: 0 4px; }
 .dial-label { font-size: 11px; font-weight: 400; color: var(--color-text-muted); letter-spacing: 0.02em; }
 .dial-label.is-active { font-weight: 600; color: var(--color-text); }
-@media (max-width: 1439px) { .dial { width: 128px; height: 128px; } }
-@media (max-width: 767px) { .dial { width: 120px; height: 120px; } .dial-value { font-size: 28px; } }
+@media (max-width: 1439px) { .dial { width: 128px; height: 128px; --tick-radius: -52px; --marker-top: 10px; } }
+@media (max-width: 767px) { .dial { width: 120px; height: 120px; --tick-radius: -44px; --marker-top: 8px; } .dial-value { font-size: 28px; } }
 </style>

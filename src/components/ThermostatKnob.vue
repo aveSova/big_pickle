@@ -107,7 +107,6 @@ function onKeydown(event) {
       @pointermove="onPointerMove"
       @pointerup="stopDrag"
       @pointercancel="stopDrag"
-      @pointerleave="onPointerMove"
       @keydown="onKeydown"
       @focus="active = true"
       @blur="active = false"
@@ -118,7 +117,7 @@ function onKeydown(event) {
           :key="n"
           class="tick"
           :class="{ 'tick--active': n <= activeTicks }"
-          :style="{ transform: `rotate(${startAngle + ((n - 1) * sweep) / (totalTicks - 1)}deg) translateY(-58px)` }"
+          :style="{ transform: `rotate(${startAngle + ((n - 1) * sweep) / (totalTicks - 1)}deg) translateY(var(--tick-radius))` }"
         ></span>
       </div>
       <div class="knob-inner">
@@ -126,7 +125,7 @@ function onKeydown(event) {
         <span class="knob-caption">{{ caption }}</span>
       </div>
       <!-- Синяя точка-маркер 6px на активной позиции. -->
-      <span class="marker-orbit" :style="{ transform: `rotate(${angle}deg)` }" aria-hidden="true">
+      <span class="marker-orbit" :class="{ 'is-snap': !dragging }" :style="{ transform: `rotate(${angle}deg)` }" aria-hidden="true">
         <span class="knob-marker"></span>
       </span>
     </div>
@@ -141,6 +140,8 @@ function onKeydown(event) {
 
 .knob {
   /* ТЗ §4.1: 140px desktop, 128px tablet, 112px mobile */
+  --tick-radius: -58px;
+  --marker-top: 12px;
   width: 140px;
   height: 140px;
   border-radius: 50%;
@@ -232,10 +233,15 @@ function onKeydown(event) {
   pointer-events: none;
 }
 
+/* ТЗ §5: дайлы — spring (лёгкий отскок). Во время drag переход отключён. */
+.marker-orbit.is-snap {
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
 .knob-marker {
   position: absolute;
   left: 50%;
-  top: 12px;
+  top: var(--marker-top);
   width: 6px;
   height: 6px;
   margin-left: -3px;
@@ -245,11 +251,10 @@ function onKeydown(event) {
 }
 
 @media (max-width: 1439px) {
-  .knob { width: 128px; height: 128px; }
-  .tick { transform-origin: center center; }
+  .knob { width: 128px; height: 128px; --tick-radius: -52px; --marker-top: 10px; }
 }
 @media (max-width: 767px) {
-  .knob { width: 112px; height: 112px; }
+  .knob { width: 112px; height: 112px; --tick-radius: -44px; --marker-top: 8px; }
   .knob-value { font-size: 28px; }
 }
 </style>
