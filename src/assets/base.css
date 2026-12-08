@@ -5,7 +5,7 @@
 :root {
   /* Цвета (ТЗ §1) */
   --color-bg: #F4F4F6;            /* фон страницы */
-  --color-surface: #FFFFFF;        /* поверхность карточек и контролов */
+  --color-surface: #F8F8FA;        /* поверхность карточек и контролов (ближе к фону, низкий контраст) */
   --color-text: #1F2937;           /* текст основной */
   --color-text-muted: #9CA3AF;     /* текст вторичный/подписи */
   --color-blue: #3B82F6;           /* working/active/cooling */

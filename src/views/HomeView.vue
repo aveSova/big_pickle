@@ -2,10 +2,17 @@
 import TopBar from '../components/TopBar.vue'
 import GreetingSection from '../components/GreetingSection.vue'
 import RoomPucks from '../components/RoomPucks.vue'
+import ClimateCard from '../components/ClimateCard.vue'
+import LightingCard from '../components/LightingCard.vue'
+import AirflowCard from '../components/AirflowCard.vue'
+import SecurityCard from '../components/SecurityCard.vue'
+import MediaCard from '../components/MediaCard.vue'
+import EnergyCard from '../components/EnergyCard.vue'
+import FloorLampCard from '../components/FloorLampCard.vue'
+import AmbientLightCard from '../components/AmbientLightCard.vue'
 
-// Экран "Rooms" (ТЗ §2). Каркас: верхняя панель, приветствие, puck-кнопки комнат,
-// заголовок секции "Living room" и строка статуса синхронизации.
-// Карточки устройств намеренно не создаются на этом этапе.
+// Экран "Rooms" (ТЗ §2). Каркас + сетка карточек устройств.
+// Этап 2A: базовая вёрстка карточек по ТЗ §3 (без сложной drag-логики дайлов).
 </script>
 
 <template>
@@ -22,8 +29,17 @@ import RoomPucks from '../components/RoomPucks.vue'
       <span class="section-meta">6 devices</span>
     </div>
 
-    <!-- Область под карточки устройств (пустая на этом этапе по заданию). -->
-    <div class="devices-placeholder" aria-label="Devices area placeholder"></div>
+    <!-- ТЗ §2: сетка карточек 4 колонки desktop, 2 tablet, 1 mobile; зазор 24px (desktop). -->
+    <div class="devices-grid">
+      <ClimateCard />
+      <LightingCard />
+      <AirflowCard />
+      <SecurityCard />
+      <MediaCard />
+      <EnergyCard />
+      <FloorLampCard />
+      <AmbientLightCard />
+    </div>
 
     <!-- ТЗ §2: "All changes saved · Synced just now" (12px) с синей точкой. -->
     <footer class="sync-status">
@@ -64,10 +80,28 @@ import RoomPucks from '../components/RoomPucks.vue'
   flex-shrink: 0;
 }
 
-.devices-placeholder {
-  /* Резервируем место под сетку карточек (ТЗ §2: 4 колонки desktop, зазор 24px).
-     Карточки не реализуются на этом этапе. */
-  min-height: 120px;
+.devices-grid {
+  /* ТЗ §2: 4 колонки, ширина колонки ~256px, зазор 24px. */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 1439px) {
+  .devices-grid {
+    /* ТЗ §2 tablet: 2 колонки, зазор 16px. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .devices-grid {
+    /* ТЗ §2 mobile: 1 колонка. */
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 }
 
 .sync-status {
