@@ -1,11 +1,24 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import LockWidget from './LockWidget.vue'
 
 // ТЗ §3.4 Security card.
 // Тексты: "Security", "Front door · Home mode", "Standby", "Drag 90° to unlock",
 // "All sensors clear", "Press and turn to unlock", "Arm home".
 const lockState = ref('Standby')
+
+// Индикатор в углу по состоянию: Standby — жёлтый, Locked — красный, Unlocked — синий (working).
+const statusClass = computed(() => {
+  if (lockState.value === 'Locked') return 'status-dot--red'
+  if (lockState.value === 'Unlocked') return 'status-dot--blue'
+  return 'status-dot--yellow'
+})
+
+const statusLabel = computed(() => {
+  if (lockState.value === 'Locked') return 'Status: locked'
+  if (lockState.value === 'Unlocked') return 'Status: unlocked'
+  return 'Status: standby'
+})
 
 function armHome() {
   lockState.value = 'Locked'
@@ -19,8 +32,8 @@ function armHome() {
         <h3 class="card-title">Security</h3>
         <p class="card-subtitle">Front door · Home mode</p>
       </div>
-      <!-- ТЗ §3.4: точка жёлтая. -->
-      <span class="status-dot status-dot--yellow" aria-label="Status: standby"></span>
+      <!-- ТЗ §3.4: точка статуса меняется вместе с состоянием замка. -->
+      <span class="status-dot" :class="statusClass" :aria-label="statusLabel"></span>
     </header>
 
     <!-- ТЗ §4.6: Lock widget (интерактивный). -->
@@ -93,6 +106,8 @@ function armHome() {
   margin-top: 4px;
 }
 .status-dot--yellow { background: var(--color-yellow); }
+.status-dot--red { background: var(--color-red); }
+.status-dot--blue { background: var(--color-blue); }
 
 .lock-block {
   margin: 8px 0 18px;
